@@ -92,7 +92,7 @@ Contributions to the Matrix C++ library are welcome. Feel free to further custom
 
 ### Opening an Issue
 
-If you encounter a bug, have a suggestion, or need assistance, please open an issue on the [GitHub repository](https://github.com/yourusername/matrix-cpp-library/issues). Provide detailed information about the problem or suggestion to help us understand and address it promptly.
+If you encounter a bug, have a suggestion, or need assistance, please open an issue on the [GitHub repository](https://github.com/DrakenWan/Matrix/issues). Provide detailed information about the problem or suggestion to help us understand and address it promptly.
 
 ### Making a Contribution
 
@@ -112,4 +112,3 @@ When contributing, follow the coding guidelines to maintain consistency and read
 
 Thank you for considering contributing to the Matrix C++ library! Your input and efforts make the library more robust and valuable for the community.
 
-```
