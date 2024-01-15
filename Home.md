@@ -1,4 +1,4 @@
-# Matrix C++ Library Documentation
+# Matrix Library Wiki
 
 ## Introduction
 The Matrix library provides a matrix class with various matrix operations The library is designed for numerical computations and supports common linear algebra operations and more are incoming. It aims to be user-friendly, efficient, and flexible. This documentation section will be expanded as more functionalities and features are added.
