@@ -98,7 +98,7 @@ If you encounter a bug, have a suggestion, or need assistance, please open an is
 
 We encourage contributions to enhance the library. To contribute:
 
-1. Fork the repository: [matrix](https://github.com/DrakenWan/Matrix/).
+1. Fork the repository: [https://github.com/DrakenWan/Matrix/](https://github.com/DrakenWan/Matrix/).
 2. Create a new branch for your changes: `git checkout -b feature/your-feature`.
 3. Make your modifications and improvements.
 4. Test your changes thoroughly.
