@@ -13,6 +13,7 @@ The Matrix library provides a matrix class with various matrix operations The li
   - [Diagonal](#diagonal)
   - [Random](#random)
 - [File Operations](#file-operations)
+- [Display Matrix](#display-a-matrix)
 - [Examples](#examples)
 - [Contribution](#contribution)
 
