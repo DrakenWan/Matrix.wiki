@@ -70,7 +70,7 @@ matrix<double> Identity = eye<double>(3);
 matrix<double> diagonal_mat = diagonal<double>(3, 2.0);
 
 //Initialize a 3x3 matrix with value in range [0,1] from uniform normal distribution.
-matrix<double> random_matrix = random(3);
+matrix<double> random_matrix = randomUniform(3);
 ```
 
 ## File Operations
