@@ -39,6 +39,9 @@ matrix<double> mat_values(2, 2, 1.5);
 // create a matrix from a 2D std::vector
 std::vector<std::vector<double>> data = {{1., 2.}, {3., 0.}};
 matrix<double> mat_from_vector(data);
+
+// initialize using iniatilizer list
+matrix<double> mat_from_list = {{1., 5., 3.}, {2., 1.5, 3.}};
 ```
 
 ### Matrix Operations
@@ -82,6 +85,14 @@ mat_values.saveMatrix("matrix_data");
 //load matrix from file
 matrix<double> loaded_matrix;
 loaded_matrix.loadMatrix("matrix_data");
+```
+
+## Display a Matrix
+You can use `display` member function to show the matrix contents. It takes a constant std::string as it's argument to display before the matrix. By default if you don't input any value it will print "Matrix:-" in the console.
+```cpp
+//defining a 2x2 float matrix
+matrix<float> floatMat = {{1., 2.}, {0.5, 1.}};
+floatMat.display("floatMat:-");
 ```
 
 ## Examples
