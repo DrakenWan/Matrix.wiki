@@ -73,6 +73,7 @@ matrix<double> Identity = eye<double>(3);
 ```cpp
 //Initialize a 3x3 diagonal matrix with specific value
 matrix<double> diagonal_mat = diagonal<double>(3, 2.0);
+```
 
 ### Random matrix
 ```cpp
