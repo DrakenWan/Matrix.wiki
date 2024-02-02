@@ -68,10 +68,14 @@ The library provides several standalone functions for either creating specific m
 ```cpp
 //Initialize a 3x3 identity matrix
 matrix<double> Identity = eye<double>(3);
-
+```
+### Diagonal matrix
+```cpp
 //Initialize a 3x3 diagonal matrix with specific value
 matrix<double> diagonal_mat = diagonal<double>(3, 2.0);
 
+### Random matrix
+```cpp
 //Initialize a 3x3 matrix with value in range [0,1] from uniform normal distribution.
 matrix<double> random_matrix = randomUniform(3);
 ```
