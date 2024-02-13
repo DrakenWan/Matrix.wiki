@@ -3,6 +3,8 @@ Below is a simple usage example. You can also refer to the `test_matview.cpp` fi
 
 ### Usage
 Below usage example shows a 4x4 double matrix being initialized. Then a 2x2 view is generated that has row range [0,2) and col range [0,2).
+It also shows the member function `cvtToMatrix()` which when invoked by a `matView` object will return a completely new matrix generated from that view. Any changes made to this newly generated matrix object will not be reflected in the matrix from which it was generated.
+
 ```cpp
 matrix<double> A = {{1, 2, 3, 4},
                     {5, 6, 7, 8},
@@ -10,8 +12,10 @@ matrix<double> A = {{1, 2, 3, 4},
                     {5, 4, 3, 2}};
 A.display("A:-");
 
-matrixView<double> viewA(A, range(2), range(2));
+matrixView<double> viewA(A, range(2), range(3));
 viewA.display("viewA:-");
+matrix<double> splitA = viewA.cvtToMatrix();
+splitA.display(CHANGE_ID_TO_STRING(splitA));
 ```
 gives
 ```bash
@@ -23,8 +27,12 @@ A:-
  5 4 3 2
 
 [(matrixView)] viewA:-
- 1 2
- 5 6
+ 1 2 3
+ 5 6 7
+
+splitA
+ 1 2 3
+ 5 6 7
 ```
 
 This is practical for large matrices.
