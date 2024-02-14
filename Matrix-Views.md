@@ -15,7 +15,7 @@ A.display("A:-");
 matrixView<double> viewA(A, range(2), range(3));
 viewA.display("viewA:-");
 matrix<double> splitA = viewA.cvtToMatrix();
-splitA.display(CHANGE_ID_TO_STRING(splitA));
+splitA.display("splitA");
 ```
 gives
 ```bash
