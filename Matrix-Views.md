@@ -35,5 +35,5 @@ splitA
  5 6 7
 ```
 
-This is practical for large matrices.
+Any changes you make to the view of the matrix will reflect in the original matrix. I am trying to expand views to be able to interface with other linear data structures such as a C style array in such a way that matView class assumes it as a flattened matrix representation (for a row major representation) and performs operations on it similar to matrix.
 
