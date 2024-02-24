@@ -9,9 +9,9 @@ The Matrix library provides a matrix class with various matrix operations The li
   - [Matrix Initialization](#matrix-initialization)
   - [Matrix Operations](#matrix-operations)
 - [Standalone Functions](#standalone-functions)
-  - [Eye](#eye)
-  - [Diagonal](#diagonal)
-  - [Random](#random)
+  - [Eye](#identity-matrix)
+  - [Diagonal](#diagonal-matrix)
+  - [Random](#random-matrix)
 - [File Operations](#file-operations)
 - [Display Matrix](#display-a-matrix)
 - [Examples](#examples)
@@ -58,7 +58,7 @@ std::vector<std::vector<double>> vec = {{1., 2., 3.}, {4., 5., 4.}};
 matrix<double> E(vec); //creates a 2x3 matrix
 matrix<double> transE = E.T();
 // or
-matrix<double> transE2 = !E; // ! is the operator for calculating transpose
+matrix<double> transE2 = ~E; // ~ is the operator for calculating transpose
 ```
 
 ## Standalone Functions
