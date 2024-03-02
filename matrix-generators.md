@@ -40,7 +40,7 @@ diag(4x4):-
 There are two utility functions to generate upper or lower triangular matrices. There are different identifiers for same functioanlities. Every function generates random values from gaussian distribution and populates the triangular matrix. These only produce `double` precision matrices. Also `std::complex` types are not supported yet.
 
 #### Upper triangular
-Three different function calls will be made to show UTM generation.
+Three different function calls can be made for UTM generation.
 ```cpp
 // create 3x3 lower triangular matrix
 upper_triangle_matrix(3).display("UTM(1):-");
@@ -65,4 +65,29 @@ UTM(3):-
        0       0  0.5074
 ```
 
-Will add more soon.
+#### Lower triangular
+Three different function calls CAN be made for LTM generation.
+```cpp
+lower_triangle_matrix(3).display("LTM(1):-");
+ltm(3).display("LTM(2):-");
+tril(3).display("LTM(3):-");
+```
+Outputs
+```bash
+
+LTM(1):-
+  0.3307       0       0
+  1.8901 -0.8195       0
+  0.7801 -0.2831 -0.1935
+
+LTM(2):-
+  0.3949       0       0
+  0.8216  1.6085       0
+ -0.7253  0.2498 -0.3327
+
+LTM(3):-
+ -0.2572       0       0
+  0.0977  0.3371       0
+  0.9666  2.2267  0.8034
+```
+
