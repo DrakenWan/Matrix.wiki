@@ -36,6 +36,44 @@ diag(4x4):-
    0   0   0 3.5
 ```
 
+
+`diag` function takes into input an nx1 vector (matrix) and creates an nxn matrix and inflates its principal (or other) diagonals with values from the vector.
+
+```cpp
+// create a 3x1 column vector
+matrix<double> B(3,1);
+
+//inflate with integer values starting from 1
+B.iota(1);
+
+// create an nxn diagonal matrix
+matrix<double> C = diag(B);
+C.display("C:-");
+```
+
+Outputs
+```bash
+C:-
+ 1 0 0
+ 0 2 0
+ 0 0 3
+```
+
+If you want to put values into the super- or subdiagonal, you can do like so:-
+```cpp
+// creates a 4x4 matrix and fills its subdiagonal
+matrix<double> D = diag(B,-1);
+D.display("D:-");
+```
+Outputs
+```bash
+D:-
+ 0 0 0 0
+ 1 0 0 0
+ 0 2 0 0
+ 0 0 3 0
+```
+
 ### Triangular matrices
 There are two utility functions to generate upper or lower triangular matrices. There are different identifiers for same functioanlities. Every function generates random values from gaussian distribution and populates the triangular matrix. These only produce `double` precision matrices. Also `std::complex` types are not supported yet.
 
