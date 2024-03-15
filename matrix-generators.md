@@ -7,7 +7,7 @@ Below are usage examples for some of these. It is usually recommended to use tem
 ### Identity matrix
 ```cpp
 //create a 3x3 integer identity matrix
-matrix<double> I = eye<double>(3);
+matrix<int> I = eye<int>(3);
 I.display("Identity(3x3):-");
 ```
 Outputs
@@ -22,14 +22,14 @@ Identity(3x3):-
 `diagonal` creates a [diagonal matrix](https://en.wikipedia.org/wiki/Diagonal_matrix) with a specifica value in its principal diagonal.
 ```cpp
 //create a 4x4 diagonal matrix with double values
-matrix<double> diag = diagonal<double>(4, 3.5);
-diag.display("diag(4x4):-");
+matrix<double> D = diagonal<double>(4, 3.5);
+D.display("D(4x4):-");
 ```
 
 Outputs
 
 ```bash
-diag(4x4):-
+D(4x4):-
  3.5   0   0   0
    0 3.5   0   0
    0   0 3.5   0
@@ -37,17 +37,19 @@ diag(4x4):-
 ```
 
 
-`diag` function takes into input an nx1 vector (matrix) and creates an nxn matrix and inflates its principal (or other) diagonals with values from the vector.
+The `diag` function takes into input an nx1 vector (matrix) and creates an nxn matrix and inflates its principal (or other) diagonals with values from the vector.
 
 ```cpp
 // create a 3x1 column vector
 matrix<double> B(3,1);
 
 //inflate with integer values starting from 1
-B.iota(1);
+B.iota(1); 
+//iota function is useful in initializing arithmetic matrices with integer values starting from the given input.
 
 // create an nxn diagonal matrix
 matrix<double> C = diag(B);
+
 C.display("C:-");
 ```
 
@@ -58,6 +60,9 @@ C:-
  0 2 0
  0 0 3
 ```
+
+
+`matrix<double> C = diag(B);` in this line of code, the type of the matrix that `diag` generates is inferred from the input vector's types. However, you can try to explicitly call the type in template parameter like so `diag<int>(B)` and although B is `double` matrix the copy constructor will do the conversion between numerical types (and there might be some loss of precision or information). 
 
 If you want to put values into the super- or subdiagonal, you can do like so:-
 ```cpp
