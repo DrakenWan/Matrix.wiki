@@ -1,7 +1,7 @@
 # Matrix Library Wiki
 
 ## Introduction
-The Matrix library provides a matrix class with various matrix operations The library is designed for numerical computations and supports common linear algebra operations and more are incoming. It aims to be user-friendly, efficient, and flexible. This documentation section will be expanded as more functionalities and features are added.
+The Matrix library provides a matrix class template with various matrix operations. The library is designed for numerical computations and supports common linear algebra operations and more are incoming. It aims to be user-friendly, efficient, and flexible. This documentation section will be expanded as more functionalities and features are added.
 
 ## Table of Contents
 - [Installation](#installation)
@@ -23,6 +23,7 @@ The Matrix library provides a matrix class with various matrix operations The li
     git clone https://github.com/DrakenWan/Matrix
    ```
 2. and include the matrix header file and get started. `#include "matrix.h"`
+3. For the above part, you can also add the path to the `matrix.h` file with compiler flag like so `g++ -o yourexecutable yourfile.cpp -I'path/to/matrix.h'`.
 
 ## Basic Usage
 
@@ -30,40 +31,54 @@ All the `Matrix` library variables and functions belong to the `linear` namespac
 You can either precede your program with `using namespace linear` or don't forget to add the `linear` namespace identifier with scope resolution (`::`) operator in front of every functionality belonging to the library. All the usage examples given below for reference assume we have gone with the former method.
 
 ### Matrix Initialization
+There are several ways to initialize a `matrix` instance. Below are examples show few ways to do so.
+
 ```cpp
-// create a 3x3 matrix of zeros
+// create a 3x3 double matrix of zeros
 matrix<double> mat_zeros = zeros(3);
 
-// create a 2x2 matrix with specific values
+// create a 4x4 integer matrix of ones
+matrix<int> mat_ones = ones<int>(1);
+
+// create a 2x2 double matrix filled with value `1.5`
 matrix<double> mat_values(2, 2, 1.5);
 
 // create a matrix from a 2D std::vector
-std::vector<std::vector<double>> data = {{1., 2.}, {3., 0.}};
+std::vector<std::vector<double>> data = {{1., 2.}, {3., 5.}};
 matrix<double> mat_from_vector(data);
 
 // initialize using iniatilizer list
 matrix<double> mat_from_list = {{1., 5., 3.}, {2., 1.5, 3.}};
+
+// initialize an empty matrix (you can fill it later with some utility methods)
+matrix<double> empty_mat;
 ```
 
 ### Matrix Operations
+Basic matrix operations are provided in the library. Below are usage examples of each of them
 ```cpp
 // Addition
 matrix<double> C = mat_values + mat_zeros;
 
-// Multiplication
-matrix<double> D = mat_values & mat_zeros;
+// Subtraction
+matrix<double> E = mat_values - mat_ones;
+
+// Matrix Multiplication
+matrix<double> D = mat_values & mat_ones;
 
 // Transpose of a matrix
 std::vector<std::vector<double>> vec = {{1., 2., 3.}, {4., 5., 4.}};
 matrix<double> E(vec); //creates a 2x3 matrix
-matrix<double> transE = E.T();
+matrix<double> transE = E.T(); // 3x2 transpose returned to `transE`
 // or
-matrix<double> transE2 = ~E; // ~ is the operator for calculating transpose
+matrix<double> transE2 = ~E; 
+// ~ is the operator for calculating transpose (also works on constant matrices)
 ```
 
-## Standalone Functions
+More comprehensive examples and usage cases can be found in the [Examples folder](https://github.com/DrakenWan/Matrix/tree/main/Examples). There are variety of code files there and more are being added.
 
-The library provides several standalone functions for either creating specific matrices or perform a matrix operations or linear algebra algorithm. Below is usage examples, as reference, for some of them.
+## Non-member operations
+The library provides several standalone non-member functions for either creating specific matrices or perform a matrix operation or linear algebra algorithm. Below are usage examples, as reference, for some of them.
 
 ### Identity matrix
 ```cpp
@@ -83,7 +98,11 @@ matrix<double> random_matrix = randomUniform(3);
 ```
 
 ## File Operations
-The file operations member functions that help load or save a matrix into the filesystem. The file operations will be expanded soon. Currently, the code is rigid especially regarding save path and file extension type. The file extension of the saved matrix is '.trix' but it can be saved in any format in text format.
+The file operations member functions that help load or save a matrix into the filesystem. The file operations will be expanded soon. Currently, the code is rigid especially regarding save path and file extension type. The file extension of the saved matrix is '.linmat'.
+
+Both `saveMatrix` and `loadMatrix` operations are similar in their signature. Both need a string literal that is the name of the file as and the second parameter is the folder path where you will save at or load from. The folder path by default is set as `saves` (you might have to create the folder where your source file is) or else you can give the path to your folder.
+
+
 ```cpp
 // save matrix to a file
 mat_values.saveMatrix("matrix_data");
@@ -102,7 +121,7 @@ floatMat.display("floatMat:-");
 ```
 
 ## Examples
-This section will be expanded upon ASAP. Currently, the aim is to create a directory with all examples and link them here.
+Examples are provided as cpp source files in [Examples](https://github.com/DrakenWan/Matrix/tree/main/Examples) folder. The folder will be kept updated with new example files.
 
 ## Contribution
 Contributions to the Matrix C++ library are welcome. Feel free to further customize or add specific details based on your library's features and structure.
