@@ -20,7 +20,7 @@ The Matrix library provides a matrix class template with various matrix operatio
 ## Installation
 1. You just need to clone or downloade the repository.
    ```bash
-    git clone https://github.com/DrakenWan/Matrix
+    git clone https://github.com/KartikayKaul/Matrix
    ```
 2. and include the matrix header file and get started. `#include "matrix.h"`
 3. For the above part, you can also add the path to the `matrix.h` file with compiler flag like so `g++ -o yourexecutable yourfile.cpp -I'path/to/matrix.h'`.
@@ -75,7 +75,7 @@ matrix<double> transE2 = ~E;
 // ~ is the operator for calculating transpose (also works on constant matrices)
 ```
 
-More comprehensive examples and usage cases can be found in the [Examples folder](https://github.com/DrakenWan/Matrix/tree/main/Examples). There are variety of code files there and more are being added.
+More comprehensive examples and usage cases can be found in the [Examples folder](https://github.com/KartikayKaul/Matrix/tree/main/Examples). There are variety of code files there and more are being added.
 
 ## Non-member operations
 The library provides several standalone non-member functions for either creating specific matrices or perform a matrix operation or linear algebra algorithm. Below are usage examples, as reference, for some of them.
@@ -93,9 +93,16 @@ matrix<double> diagonal_mat = diagonal<double>(3, 2.0);
 
 ### Random matrix
 ```cpp
-//Initialize a 3x3 matrix with value in range [0,1] from uniform normal distribution.
+//Initialize a 3x3 matrix with values in range [0,1] from uniform distribution.
 matrix<double> random_matrix = randomUniform(3);
+
+//Initialize a 4x4 matrix with values from random normal distribution.
+matrix<double> random_matrix2 = randomNormal(4);
+
+// Initialize a 3x4 matrix with values from random normal distribution.
+matrix<double> random_matrix3 = randomNormal(3,4);
 ```
+
 
 ## File Operations
 The file operations member functions that help load or save a matrix into the filesystem. The file operations will be expanded soon. Currently, the code is rigid especially regarding save path and file extension type. The file extension of the saved matrix is '.linmat'.
@@ -120,21 +127,27 @@ matrix<float> floatMat = {{1., 2.}, {0.5, 1.}};
 floatMat.display("floatMat:-");
 ```
 
+Or you can simply make use of std::cout to print the matrix values in grid format. Like so:-
+```cpp
+matrix<double> A = {{1.5, 2.5}, {5, 3}};
+std::cout << A;
+```
+
 ## Examples
-Examples are provided as cpp source files in [Examples](https://github.com/DrakenWan/Matrix/tree/main/Examples) folder. The folder will be kept updated with new example files.
+Examples are provided as cpp source files in [Examples](https://github.com/KartikayKaul/Matrix/tree/main/Examples) folder. The folder will be kept updated with new example files.
 
 ## Contribution
 Contributions to the Matrix C++ library are welcome. Feel free to further customize or add specific details based on your library's features and structure.
 
 ### Opening an Issue
 
-If you encounter a bug, have a suggestion, or need assistance, please open an issue on the [GitHub repository](https://github.com/DrakenWan/Matrix/issues). Provide detailed information about the problem or suggestion to help us understand and address it promptly.
+If you encounter a bug, have a suggestion, or need assistance, please open an issue on the [GitHub repository](https://github.com/KartikayKaul/Matrix/issues). Provide detailed information about the problem or suggestion to help us understand and address it promptly.
 
 ### Making a Contribution
 
 We encourage contributions to enhance the library. To contribute:
 
-1. Fork the repository: [https://github.com/DrakenWan/Matrix/](https://github.com/DrakenWan/Matrix/).
+1. Fork the repository: [https://github.com/KartikayKaul/Matrix/](https://github.com/KartikayKaul/Matrix/).
 2. Create a new branch for your changes: `git checkout -b feature/your-feature`.
 3. Make your modifications and improvements.
 4. Test your changes thoroughly.
